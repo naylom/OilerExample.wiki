@@ -1,6 +1,3 @@
-enum eStartMode { ON_TIME = 0, ON_POWERED_TIME, ON_TARGET_ACTIVITY, NONE };
-enum eStatus { OILING = 0, OFF, IDLE};						// IDLE => waiting for start event
-
 ### OilerClass ( TargetMachineClass* pMachine = NULL );
 > This is the call to create an Oiler object; this is automatically done for the user and should not be called. An object called TheOiler can be used
 > in the same manner an Arduino coder might use Serial
