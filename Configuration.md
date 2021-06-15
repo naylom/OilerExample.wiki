@@ -39,3 +39,18 @@ Change to INPUT if internal Arduino pullups not needed<br>
 Signal goes LOW when active, change to HIGH if that is how target machine works<br>
 #define		**WORK_UNITS_TARGET**			3<br>
 Number of signals that indicates machine is ready (eg how many revolutions of spindle)<br>
+
+## Oiler.h
+The Oiler controls motors and optionally an alert pin. It also reads a sensor per motor to detect work done.<br>
+#define		**MOTOR_WORK_SIGNAL_MODE**	FALLING<br>
+Change in signal when motor output (eg oil seen) is signalled<br>
+#define		**MOTOR_WORK_SIGNAL_PINMODE**	INPUT_PULLUP<br>
+Change to INPUT if arduino internal inputs not required on sensor indicating motor has completed work (e.g. dripped oil)<br>
+#define		**ALERT_PIN_ERROR_STATE**		HIGH<br>
+Set to LOW or HIGH as required, this is the value the Alert output pin is set to when Alert is active<br>
+#define		**TIME_BETWEEN_OILING**			30<br>
+The default value used if not set by user - In seconds<br>
+#define		**NUM_MOTOR_WORK_EVENTS**		3<br>
+The default number of motor outputs (oil drips) after which motor is paused<br>
+#define		**DEBOUNCE_THRESHOLD**			150UL<br>
+Value in milliseconds, increase if drip sensor is registering too many drips per single drip<br>
