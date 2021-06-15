@@ -3,7 +3,7 @@ There are several places the functionality of the the example sketch and Oiler s
 ## OilerExample.ino
 This example sketch uses Configuration.h to adjust how the sketch sets up TheOiler. The following defines can be altered:
 
-#define NUM_MOTORS				1
+#define NUM_MOTORS				1<br>
 This defines how many motors are going to be added to TheOiler. In this example there are two tables FourPinMotor and RelayMotor each with NUM_MOTOR entries. There are commented out lines that also show how to add a second motor to the table. If done this value need changing accordingly.
 
 #define OILED_DEVICE_ACTIVE_PIN1		2			// pin which will go high when machine being oiled is active
