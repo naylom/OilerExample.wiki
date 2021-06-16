@@ -1,4 +1,4 @@
-## Pins Usage
+## Wiring guidance
 TheOiler uses the arduino Uno as its platform. It connects to motors to drive pumps, detects output from those pumps via signals from an external sensor such as a Photo Interrupter, it can generate an Alert signal if oiling is taking too long and can receive signals from the machine being oiled to indicate it has power and also if it is performing work. The following outlines which arduino Pins are available for such connectivity
 ### Motors
 The system currently supports either 4 pin stepper driver/motors or a 1 pin relay.<br>
@@ -7,7 +7,9 @@ Use digital pins 4 - 11 for the output signals from the arduino to motor(s).<br>
 Use digital pins 2 and 3 for the inputs from a Photo Interrupter style device. (NB this is subject to change in a later release)<br>
 ### Inputs from the machine being oiled
 Use digital pins 12 and 13 for the two optional inputs from the machine being oiled.(NB this is subject to change in a later release)<br>
-
+### Alert signal
+Use any unused digital pin
+## Software Configuration
 There are several places the functionality of the the example sketch and Oiler system can be changed / tweaked as follows:
 
 ## OilerExample.ino
