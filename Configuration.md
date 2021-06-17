@@ -2,11 +2,11 @@
 TheOiler uses the arduino Uno as its platform. It connects to motors to drive pumps, detects output from those pumps via signals from an external sensor such as a Photo Interrupter, it can generate an Alert signal if oiling is taking too long and can receive signals from the machine being oiled to indicate it has power and also if it is performing work. The following outlines which arduino Pins are available for such connectivity
 ### Motors
 The system currently supports either 4 pin stepper driver/motors or a 1 pin relay.<br>
-Use digital pins 4 - 11 for the output signals from the arduino to motor(s).<br>
+Use digital pins for the output signals from the arduino to motor(s).<br>
 ### External sensors monitoring motors
-Use digital pins 2 and 3 for the inputs from a Photo Interrupter style device. (NB this is subject to change in a later release)<br>
+Use any unused digital pins for the inputs from a Photo Interrupter style device.<br>
 ### Inputs from the machine being oiled
-Use digital pins 12 and 13 for the two optional inputs from the machine being oiled.(NB this is subject to change in a later release)<br>
+Use free digital pins for the two optional inputs from the machine being oiled.<br>
 ### Alert signal
 Use any unused digital pin
 ## Software Configuration
@@ -32,25 +32,29 @@ The above is used when setting TheOiler.StartMode for modes that restart the mot
 #define **USING_STEPPER_MOTORS**						// comment out if using relays
 The above is used to tell the example sketch whether to use the FourPinMotor table or RelayMotor table when adding motors to TheOiler
 
-## TargetMachine.h
-TheMachine represents the target machine being oiled. It is optional and does not need to be used. When in use it captures signals on two pins configured in TargetMachine.h. One pin is used to determine work done (in a lathe example this is used to indicate complete spindle revolutions using the ouput from a rotary encoder), the other pin is used to determine time the TargetMachine is powered on. The second is a less sophisticated version of the first and it is not necessary to implement both.
-
 #define		**MACHINE_ACTIVE_PIN**			12<br>
 Pin used to indicate machine is turned on, needs to be a pin that can be monitored by Pin Change Interrupts, set to NOT_A_PIN if this feature is not implemented<br>
-#define		**MACHINE_ACTIVE_PIN_MODE**		INPUT_PULLUP<br>
-Change to INPUT if internal Arduino pullups not needed<br>
-#define		**MACHINE_ACTIVE_STATE**		HIGH<br>
-Signal goes HIGH when active, change to LOW if that is how target machine works<br>
 #define		**MACHINE_ACTIVE_TIME_TARGET**	30<br>
 Number of seconds of active time after which machine is ready to be oiled<br>
 #define		**MACHINE_WORK_PIN**			13<br>
 Pin on which pulse is sent when a unit of work is completed, needs to be a pin that can be monitored by Pin Change Interrupts, set to NOT_A_PIN if not implemented<br>
-#define		**MACHINE_WORK_PIN_MODE**		INPUT_PULLUP	<br>
-Change to INPUT if internal Arduino pullups not needed<br>
-#define		**MACHINE_WORK_PIN_STATE**		LOW<br>
-Signal goes LOW when active, change to HIGH if that is how target machine works<br>
 #define		**WORK_UNITS_TARGET**			3<br>
 Number of signals that indicates machine is ready (eg how many revolutions of spindle)<br>
+
+
+## TargetMachine.h
+TheMachine represents the target machine being oiled. It is optional and does not need to be used. When in use it captures signals on two pins configured in TargetMachine.h. One pin is used to determine work done (in a lathe example this is used to indicate complete spindle revolutions using the ouput from a rotary encoder), the other pin is used to determine time the TargetMachine is powered on. The second is a less sophisticated version of the first and it is not necessary to implement both.
+
+#define		**MACHINE_ACTIVE_PIN_MODE**		INPUT_PULLUP<br>
+Change to INPUT if internal Arduino pullups not needed<br>
+#define		**MACHINE_ACTIVE_PIN_SIGNAL**	CHANGE<br>
+Callback invoked if signal CHANGES from HIGH to LOW or LOW to HIGH
+#define		**MACHINE_ACTIVE_STATE**		HIGH<br>
+Signal goes HIGH when active, change to LOW if that is how target machine works<br>
+#define		**MACHINE_WORK_PIN_MODE**		INPUT_PULLUP<br>
+Change to INPUT if internal Arduino pullups not needed<br>
+#define		**MACHINE_WORK_PIN_SIGNAL**		FALLING<br>
+Signal FALLS when unit completed, change to RISING if that is how target machine works<br>
 
 ## Oiler.h
 The Oiler controls motors and optionally an alert pin. It also reads a sensor per motor to detect work done.<br>
