@@ -10,7 +10,7 @@
 
 ### TheOiler.AddMotor ( uint8_t uiPin, uint8_t uiWorkPin, uint8_t uiWorkTarget = NUM_MOTOR_WORK_EVENTS); 
 > This adds information about a one pin relay motor to the Oiler.
-> uiPin indicates the pins connected to the four pin stepper driver. Should be a digital pin number
+> uiPin indicates the pins connected to the relay. Should be a digital pin number
 > uiWorkPin is the pin on which an input signal is seen when the motor has caused output (eg a drip of oil) to be seen. Should be a digital pin number.
 > uiWorkTarget is the number of outputs (e.g. drips of oil) after which the motor is stopped. If this is not provided a default of NUM_MOTOR_WORK_EVENTS  is used.
 > This function returns true or false depending if the motor was added successfully.
